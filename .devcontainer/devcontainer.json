@@ -1,0 +1,27 @@
+{
+  "name": "Roblox Exploit Pro",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": "3.11",
+    "ghcr.io/devcontainers/features/node:1": "20",
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y -qq firefox xvfb wget curl git unzip && pip3 install --quiet selenium undetected-chromedriver ro.py requests flask && npm install -g electron puppeteer yo generator-code",
+  "forwardPorts": [3000, 8080, 9222, 11334, 5000],
+  "portsAttributes": {
+    "3000": { "label": "Electron Roblox" },
+    "8080": { "label": "Exploit API" },
+    "9222": { "label": "Chrome Debug" },
+    "11334": { "label": "Executor Port" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-vscode.vscode-typescript-next",
+        "GitHub.vscode-pull-request-github"
+      ]
+    }
+  },
+  "remoteUser": "vscode"
+}
